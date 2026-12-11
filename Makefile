@@ -38,7 +38,7 @@ lint: ## Run golangci-lint
 
 check: test lint ## Tests, lint, vulns, workflows, typos (CI also runs commit-lint and the image check)
 	go vet -tags preview ./internal/web
-	go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+	go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 	actionlint
 	zizmor --persona auditor .github/workflows/
 	typos

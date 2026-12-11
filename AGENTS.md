@@ -140,6 +140,17 @@ say which one and why there. As of 2026-12 none is left.
 
 - Branch names: `type/short-description` (`fix/webhook-retry`), never an agent-tool prefix such
   as `claude/`. Pull requests target `main`.
+- End every commit you create or amend with exactly one of each trailer, after a blank line:
+
+  ```text
+  LLM-Model: <provider>/<model-id>
+  Harness: <harness-name> <version>
+  ```
+
+  Use the model selected in the current session, and the version of the harness process that
+  runs you, not of a CLI on `PATH` (a desktop app ships its own copy). Walk up the parent
+  processes (`ps -o pid=,ppid=,args= -p <pid>`) to the binary and ask it for `--version`. If you
+  cannot verify either value, ask before committing.
 - No AI `Co-Authored-By` trailers and no "generated with" lines in commits, pull requests or
   code.
 - Do not push to `main`, merge pull requests or create tags unless the maintainer asks for that

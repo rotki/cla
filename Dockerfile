@@ -1,7 +1,7 @@
 # --- Build ---
 # On the build machine's own platform: Go cross-compiles for the target, so
 # a multi-platform build needs no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS build
 WORKDIR /build
 COPY go.mod go.sum ./
 RUN go mod download

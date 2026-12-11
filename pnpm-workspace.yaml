@@ -7,3 +7,10 @@ trustPolicy: no-downgrade
 shellEmulator: true
 strictDepBuilds: true
 saveExact: true
+
+# tar 6 under giget has advisories fixed only in tar 8. changelogithub
+# brings giget in through changelogen and c12, which imports it only for a
+# config that extends a remote template; this repository has none. Remove
+# once changelogen moves to a giget that needs tar 8.
+overrides:
+  giget>tar: ^8.0.2
